@@ -1,9 +1,9 @@
-<<<<<<< HEAD
+
 # Real-Time Object Detection System
 ### YOLOv8 + OpenCV | COMSATS University Islamabad
 **Subject:** Computer Vision | **Semester:** BSAI 5th | **Lab Final Project**
 
----
+
 
 ## 📋 Project Overview
 
@@ -22,7 +22,6 @@ A **production-level, real-time object detection system** that:
 
 ## 🗂️ Project Structure
 
-```
 yolo_detection_system/
 │
 ├── main.py               # Entry point — launches Tkinter GUI
@@ -68,7 +67,7 @@ cd yolo_detection_system
 
 ### Step 2 — Create a Virtual Environment (Recommended)
 
-```bash
+
 # Windows
 python -m venv venv
 venv\Scripts\activate
@@ -76,15 +75,12 @@ venv\Scripts\activate
 # macOS / Linux
 python3 -m venv venv
 source venv/bin/activate
-```
-
----
 
 ### Step 3 — Install Dependencies
 
 ```bash
 pip install -r requirements.txt
-```
+
 
 > **CPU-only machines:** After the above, install the lightweight CPU-only PyTorch:
 > ```bash
@@ -98,9 +94,9 @@ pip install -r requirements.txt
 ### Step 4 — Run the Application
 
 #### Option A — Tkinter GUI (recommended)
-```bash
+
 python main.py
-```
+
 
 The GUI window opens. Use the control panel on the right to:
 1. Select **Webcam** or **Video File**
@@ -112,7 +108,7 @@ The GUI window opens. Use the control panel on the right to:
 7. Press **■ Stop** to end
 
 #### Option B — Headless CLI (OpenCV window only)
-```bash
+
 # Webcam (index 0)
 python run_headless.py
 
@@ -127,7 +123,7 @@ python run_headless.py --source video.mp4 --save
 
 # Custom confidence + model
 python run_headless.py --confidence 0.30 --model yolov8s.pt
-```
+
 
 **Keyboard controls (headless mode):**
 
@@ -138,7 +134,7 @@ python run_headless.py --confidence 0.30 --model yolov8s.pt
 | `+` | Increase confidence by 0.05 |
 | `-` | Decrease confidence by 0.05 |
 
----
+
 
 ## 🎯 Detected Object Categories (COCO — 80 classes)
 
@@ -160,7 +156,7 @@ The pretrained `yolov8n.pt` model detects all 80 COCO categories, including:
 
 *(Full list: 80 COCO categories)*
 
----
+
 
 ## 🖥️ System Architecture
 
@@ -188,7 +184,7 @@ main.py
 6. GUI updates the canvas, stats table, and status bar
 7. User presses **Stop** → `_stop_event` is set → thread exits cleanly
 
----
+
 
 ## 📊 Performance Notes
 
@@ -214,7 +210,6 @@ main.py
 | Black screen in GUI | Update Pillow: `pip install --upgrade Pillow` |
 | Model auto-download fails | Pre-download: `python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"` |
 
----
 
 ## 📁 Output Files
 
@@ -229,14 +224,9 @@ Screenshots (headless mode) are saved to the project root.
 ---
 
 ## 👨‍💻 Author
+Dua Fatima
 
-**Student Name:** ___________________
-**Registration No:** FA21-BAI-____
-**Subject:** Computer Vision (CS-4xx)
-**Instructor:** ___________________
-**University:** COMSATS University Islamabad
 
----
 
 ## 📜 References
 
