@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YOLOv8 Detection System — Project Overview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;700;800&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#060a12;color:#e0e8ff;font-family:'JetBrains Mono',monospace;min-height:100vh;padding:32px 24px}
+  h1{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#00e676;letter-spacing:-1px;margin-bottom:4px}
+  .subtitle{color:#546e7a;font-size:.8rem;margin-bottom:32px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1100px;margin:0 auto}
+  .card{background:#0d1526;border:1px solid #1e2d4a;border-radius:12px;padding:24px;position:relative;overflow:hidden}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#00e676,#00bcd4)}
+  .card h2{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#00bcd4;margin-bottom:16px;text-transform:uppercase;letter-spacing:2px}
+  .file-tree{font-size:.78rem;line-height:2}
+  .file-tree .dir{color:#00e676}
+  .file-tree .file{color:#b0bec5}
+  .file-tree .desc{color:#546e7a;font-size:.7rem}
+  .flow{display:flex;flex-direction:column;gap:8px}
+  .flow-item{display:flex;align-items:center;gap:10px;background:#0a1020;border-radius:8px;padding:10px 14px;border-left:3px solid}
+  .flow-item.gui{border-color:#00e676}
+  .flow-item.pipe{border-color:#00bcd4}
+  .flow-item.detect{border-color:#7c4dff}
+  .flow-item.render{border-color:#ff6d00}
+  .flow-item.video{border-color:#f50057}
+  .flow-icon{font-size:1.3rem;width:28px;text-align:center}
+  .flow-name{font-weight:600;font-size:.85rem;color:#e0e8ff}
+  .flow-desc{color:#546e7a;font-size:.72rem;margin-top:2px}
+  .arrow{color:#1e2d4a;font-size:1.2rem;text-align:center}
+  .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .feature{background:#0a1020;border-radius:8px;padding:10px 12px;border:1px solid #1a2540;font-size:.75rem}
+  .feature .badge{display:inline-block;background:#00e676;color:#000;border-radius:4px;padding:1px 6px;font-size:.65rem;font-weight:700;margin-bottom:4px}
+  .feature .badge.blue{background:#00bcd4}
+  .feature .badge.purple{background:#7c4dff;color:#fff}
+  .feature .badge.orange{background:#ff6d00;color:#fff}
+  .tech-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .tech-badge{background:#0a1020;border:1px solid #1e3a5f;border-radius:6px;padding:6px 12px;font-size:.75rem;color:#00bcd4}
+  .perf-table{width:100%;border-collapse:collapse;font-size:.75rem;margin-top:8px}
+  .perf-table th{color:#00e676;text-align:left;padding:6px 8px;border-bottom:1px solid #1e2d4a}
+  .perf-table td{padding:6px 8px;color:#b0bec5;border-bottom:1px solid #0d1526}
+  .bar{height:8px;background:#0a1020;border-radius:4px;overflow:hidden;width:80px;display:inline-block;vertical-align:middle}
+  .bar-fill{height:100%;border-radius:4px}
+  .full-width{grid-column:1/-1}
+  .steps{counter-reset:step;display:flex;flex-direction:column;gap:10px}
+  .step{counter-increment:step;display:flex;gap:12px;align-items:flex-start;font-size:.78rem}
+  .step::before{content:counter(step);min-width:24px;height:24px;background:#00e676;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0}
+  .step-text{color:#b0bec5;padding-top:3px}
+  .step-text code{background:#0a1020;color:#00e676;padding:1px 5px;border-radius:3px;font-size:.75rem}
+  header{max-width:1100px;margin:0 auto 24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>⬡ YOLOv8 Real-Time Object Detection System</h1>
+  <div class="subtitle">COMSATS University Islamabad &nbsp;|&nbsp; BSAI 5th Semester &nbsp;|&nbsp; Computer Vision Lab Final &nbsp;|&nbsp; Project Architecture Overview</div>
+  <div class="tech-row">
+    <span class="tech-badge">🐍 Python 3.9+</span>
+    <span class="tech-badge">⚡ YOLOv8 (Ultralytics)</span>
+    <span class="tech-badge">📷 OpenCV 4.9</span>
+    <span class="tech-badge">🔢 NumPy</span>
+    <span class="tech-badge">🖼️ Pillow</span>
+    <span class="tech-badge">🪟 Tkinter GUI</span>
+    <span class="tech-badge">📦 COCO 80 Classes</span>
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- File Structure -->
+  <div class="card">
+    <h2>📁 Project Structure</h2>
+    <div class="file-tree">
+      <div><span class="dir">yolo_detection_system/</span></div>
+      <div>&nbsp;&nbsp;├── <span class="file">main.py</span> &nbsp;<span class="desc">← GUI entry point</span></div>
+      <div>&nbsp;&nbsp;├── <span class="file">run_headless.py</span> &nbsp;<span class="desc">← CLI / OpenCV window</span></div>
+      <div>&nbsp;&nbsp;├── <span class="file">requirements.txt</span></div>
+      <div>&nbsp;&nbsp;├── <span class="file">README.md</span></div>
+      <div>&nbsp;&nbsp;├── <span class="dir">src/</span></div>
+      <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="file">detector.py</span> &nbsp;<span class="desc">← YOLOv8 wrapper</span></div>
+      <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="file">renderer.py</span> &nbsp;<span class="desc">← OpenCV drawing</span></div>
+      <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="file">video_source.py</span> &nbsp;<span class="desc">← I/O abstraction</span></div>
+      <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span class="file">pipeline.py</span> &nbsp;<span class="desc">← Detection loop thread</span></div>
+      <div>&nbsp;&nbsp;├── <span class="dir">outputs/</span> &nbsp;<span class="desc">← Saved videos</span></div>
+      <div>&nbsp;&nbsp;└── <span class="dir">models/</span> &nbsp;<span class="desc">← Custom weights</span></div>
+    </div>
+  </div>
+
+  <!-- Module Flow -->
+  <div class="card">
+    <h2>🔄 Data Flow</h2>
+    <div class="flow">
+      <div class="flow-item gui">
+        <div class="flow-icon">🪟</div>
+        <div><div class="flow-name">gui.py — DetectionApp</div><div class="flow-desc">Tkinter dashboard, buttons, stats table, canvas</div></div>
+      </div>
+      <div class="arrow">↓  spawns background thread</div>
+      <div class="flow-item pipe">
+        <div class="flow-icon">⚙️</div>
+        <div><div class="flow-name">pipeline.py — DetectionPipeline</div><div class="flow-desc">Orchestrates loop, thread-safe GUI callbacks</div></div>
+      </div>
+      <div class="arrow">↓  frame-by-frame</div>
+      <div class="flow-item detect">
+        <div class="flow-icon">🧠</div>
+        <div><div class="flow-name">detector.py — YOLODetector</div><div class="flow-desc">YOLOv8 inference → Detection + FrameResult objects</div></div>
+      </div>
+      <div class="arrow">↓  annotate frame</div>
+      <div class="flow-item render">
+        <div class="flow-icon">🎨</div>
+        <div><div class="flow-name">renderer.py — FrameRenderer</div><div class="flow-desc">Boxes, labels, HUD bar, stats panel, FPS graph</div></div>
+      </div>
+      <div class="arrow">↓  write / display</div>
+      <div class="flow-item video">
+        <div class="flow-icon">💾</div>
+        <div><div class="flow-name">video_source.py — VideoSource / Writer</div><div class="flow-desc">Webcam/file input, MP4 output saving</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="card">
+    <h2>✅ Features Implemented</h2>
+    <div class="feature-grid">
+      <div class="feature"><span class="badge">✓ CORE</span><br>YOLOv8n pretrained (COCO)</div>
+      <div class="feature"><span class="badge">✓ CORE</span><br>80 object categories</div>
+      <div class="feature"><span class="badge blue">✓ VISUAL</span><br>Bounding boxes + corner marks</div>
+      <div class="feature"><span class="badge blue">✓ VISUAL</span><br>Class labels + confidence %</div>
+      <div class="feature"><span class="badge blue">✓ VISUAL</span><br>FPS counter + mini graph</div>
+      <div class="feature"><span class="badge blue">✓ VISUAL</span><br>Inference time (ms) HUD</div>
+      <div class="feature"><span class="badge purple">✓ SYSTEM</span><br>Per-class object counting</div>
+      <div class="feature"><span class="badge purple">✓ SYSTEM</span><br>Confidence slider (live)</div>
+      <div class="feature"><span class="badge purple">✓ SYSTEM</span><br>Webcam ↔ video file switch</div>
+      <div class="feature"><span class="badge purple">✓ SYSTEM</span><br>Save annotated video</div>
+      <div class="feature"><span class="badge orange">✓ GUI</span><br>Tkinter dark dashboard</div>
+      <div class="feature"><span class="badge orange">✓ GUI</span><br>Live detection stats table</div>
+    </div>
+  </div>
+
+  <!-- Setup -->
+  <div class="card">
+    <h2>🚀 Quick Setup</h2>
+    <div class="steps">
+      <div class="step"><div class="step-text">Create virtual environment:<br><code>python -m venv venv && venv\Scripts\activate</code></div></div>
+      <div class="step"><div class="step-text">Install all dependencies:<br><code>pip install -r requirements.txt</code></div></div>
+      <div class="step"><div class="step-text">For CPU-only PyTorch (saves space):<br><code>pip install torch --index-url https://download.pytorch.org/whl/cpu</code></div></div>
+      <div class="step"><div class="step-text">Launch GUI application:<br><code>python main.py</code></div></div>
+      <div class="step"><div class="step-text">OR launch headless (OpenCV only):<br><code>python run_headless.py</code></div></div>
+      <div class="step"><div class="step-text">Model auto-downloads on first run (~6MB for yolov8n.pt)</div></div>
+    </div>
+  </div>
+
+  <!-- Performance -->
+  <div class="card full-width">
+    <h2>📊 Model Performance Comparison (CPU)</h2>
+    <table class="perf-table">
+      <tr>
+        <th>Model</th><th>Parameters</th><th>FPS (CPU est.)</th><th>Speed</th><th>mAP50-95</th><th>Accuracy</th><th>Recommended</th>
+      </tr>
+      <tr>
+        <td><strong style="color:#00e676">yolov8n.pt</strong></td>
+        <td>3.2M</td>
+        <td>15–25 FPS</td>
+        <td><div class="bar"><div class="bar-fill" style="width:100%;background:#00e676"></div></div></td>
+        <td>37.3</td>
+        <td><div class="bar"><div class="bar-fill" style="width:55%;background:#00e676"></div></div></td>
+        <td><strong style="color:#00e676">✓ Best for CPU</strong></td>
+      </tr>
+      <tr>
+        <td>yolov8s.pt</td>
+        <td>11.2M</td>
+        <td>8–15 FPS</td>
+        <td><div class="bar"><div class="bar-fill" style="width:60%;background:#00bcd4"></div></div></td>
+        <td>44.9</td>
+        <td><div class="bar"><div class="bar-fill" style="width:67%;background:#00bcd4"></div></div></td>
+        <td>Balanced</td>
+      </tr>
+      <tr>
+        <td>yolov8m.pt</td>
+        <td>25.9M</td>
+        <td>4–8 FPS</td>
+        <td><div class="bar"><div class="bar-fill" style="width:32%;background:#ff6d00"></div></div></td>
+        <td>50.2</td>
+        <td><div class="bar"><div class="bar-fill" style="width:75%;background:#ff6d00"></div></div></td>
+        <td>High accuracy</td>
+      </tr>
+      <tr>
+        <td>yolov8l.pt</td>
+        <td>43.7M</td>
+        <td>2–5 FPS</td>
+        <td><div class="bar"><div class="bar-fill" style="width:18%;background:#f50057"></div></div></td>
+        <td>52.9</td>
+        <td><div class="bar"><div class="bar-fill" style="width:82%;background:#f50057"></div></div></td>
+        <td>GPU recommended</td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+<div style="max-width:1100px;margin:20px auto;text-align:center;color:#1e3a5f;font-size:.72rem">
+  Real-Time Object Detection System &nbsp;|&nbsp; COMSATS University Islamabad &nbsp;|&nbsp; Computer Vision Lab Final &nbsp;|&nbsp; 2024
+</div>
+</body>
+</html>

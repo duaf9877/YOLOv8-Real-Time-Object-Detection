@@ -1,0 +1,22 @@
+# ============================================================
+#  Real-Time Object Detection System
+#  Requirements — Python 3.9+
+# ============================================================
+
+# Core inference
+ultralytics>=8.2.0          # YOLOv8 (includes torch dependency)
+
+# Computer Vision
+opencv-python>=4.9.0        # Webcam, video I/O, drawing
+
+# Numerical computing
+numpy>=1.24.0
+
+# GUI image display (Tkinter needs PIL for ImageTk)
+Pillow>=10.0.0
+
+# ── Optional / useful extras ────────────────────────────────
+# torch and torchvision are installed automatically by ultralytics
+# but pin CPU-only build to save space if no GPU:
+# torch==2.2.2+cpu  --index-url https://download.pytorch.org/whl/cpu
+# torchvision==0.17.2+cpu --index-url https://download.pytorch.org/whl/cpu
